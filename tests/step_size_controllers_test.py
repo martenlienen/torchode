@@ -1,5 +1,3 @@
-from unittest.mock import Mock
-
 import pytest
 import torch
 
@@ -33,7 +31,7 @@ def test_no_error_estimate_keeps_step_size_constant(controller):
         method_order=5, problem=problem, dt_min=None, dt_max=None
     )
     result = StepResult(y0, None)
-    accept, dt_next, state_next, status = controller.adapt_step_size(
+    accept, dt_next, _, status = controller.adapt_step_size(
         t0, dt, y0, result, state, stats={}
     )
 
@@ -215,7 +213,6 @@ def test_nan_y_signals_error_status(controller):
     ],
 )
 def test_accepts_step_if_error_small(controller):
-    dt_min = torch.tensor(0.5)
     t0 = torch.tensor([0.0, 1.5])
     dt = torch.tensor([1.0, 0.5])
     y0 = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
@@ -292,7 +289,6 @@ def test_sets_status_on_dt_min(controller):
 
 
 def test_pid_does_not_update_state_if_step_is_rejected():
-    dt_min = torch.tensor(0.5)
     t0 = torch.tensor([0.0, 2.5])
     dt = torch.tensor([1.0, 1.0])
     y0 = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])

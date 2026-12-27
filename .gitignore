@@ -2,3 +2,7 @@
 __pycache__
 /.benchmarks
 /dist
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml

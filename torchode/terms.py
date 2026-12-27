@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from typing import Any, Final
 
-import torch.nn as nn
+from torch import nn
 
 from .problems import InitialValueProblem
 from .typing import *

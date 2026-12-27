@@ -2,7 +2,7 @@ from math import prod
 from typing import Any
 
 import torch
-import torch.nn as nn
+from torch import nn
 from torch.utils._pytree import (
     _broadcast_to_and_flatten,
     tree_flatten,

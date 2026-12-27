@@ -6,7 +6,6 @@ import torch
 from problems import ADAPTIVE_STEP_METHODS, STEP_METHODS, create_ivp
 from torchode import AutoDiffAdjoint, FixedStepController, InitialValueProblem, ODETerm
 from torchode.single_step_methods.runge_kutta import ButcherTableau, ExplicitRungeKutta
-from torchode.status_codes import Status
 
 
 class FixedTableauExplicitRungeKutta(ExplicitRungeKutta):

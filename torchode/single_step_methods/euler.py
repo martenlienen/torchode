@@ -2,11 +2,10 @@ from types import NoneType
 from typing import Any, NamedTuple
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 from ..interpolation import LinearInterpolation
 from ..problems import InitialValueProblem
-from ..status_codes import Status
 from ..terms import ODETerm
 from ..typing import *
 from .base import StepResult

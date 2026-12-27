@@ -15,6 +15,26 @@ from .step_size_controllers import (
 )
 from .terms import ODETerm
 
+__all__ = [
+    "AutoDiffAdjoint",
+    "BacksolveAdjoint",
+    "Bosh3",
+    "Dopri5",
+    "Euler",
+    "FixedStepController",
+    "Heun",
+    "InitialValueProblem",
+    "IntegralController",
+    "JointBacksolveAdjoint",
+    "ODETerm",
+    "PIDController",
+    "Solution",
+    "Status",
+    "Tsit5",
+    "register_method",
+    "solve_ivp",
+]
+
 register_method("euler", Euler)
 register_method("bosh3", Bosh3)
 register_method("heun", Heun)

@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  # Called by publish-to-pypi.yml
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [ "test-py311", "test-py315" ]
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - uses: prefix-dev/setup-pixi@v0.11.4
+      with:
+        environments: ${{ matrix.environment }}
+    - name: Test with pytest
+      run: pixi run -e ${{ matrix.environment }} pytest
+
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - uses: prefix-dev/setup-pixi@v0.11.4
+      with:
+        environments: lint
+    - name: Check lint rules
+      run: pixi run -e lint ruff check --output-format=github
+    - name: Check formatting
+      if: ${{ !cancelled() }}
+      run: pixi run -e lint ruff format --check

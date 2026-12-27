@@ -1,6 +1,6 @@
 # A Parallel ODE Solver for PyTorch
 
-![pytest](https://github.com/martenlienen/torchode/actions/workflows/python-package.yml/badge.svg)
+![Tests](https://github.com/martenlienen/torchode/actions/workflows/tests.yml/badge.svg)
 
 torchode is a suite of single-step ODE solvers such as `dopri5` or `tsit5` that are
 compatible with PyTorch's JIT compiler `torch.compile` and parallelized across a batch.

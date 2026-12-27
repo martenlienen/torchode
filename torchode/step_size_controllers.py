@@ -3,7 +3,7 @@ from math import sqrt
 from typing import Any, Generic, NamedTuple, TypeVar
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 from . import status_codes
 from .problems import InitialValueProblem

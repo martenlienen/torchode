@@ -4,8 +4,8 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 import torch
-import torch.nn as nn
 from pytest import approx
+from torch import nn
 
 from problems import create_ivp, get_problem
 from stubs import StubStepMethod, StubStepSizeController
@@ -297,7 +297,7 @@ def test_solution_is_only_evaluated_inside_of_integration_range():
         ]
     )
     t_start, t_end = t_eval.T
-    y, term, problem = get_problem("sine", t_eval)
+    _, term, problem = get_problem("sine", t_eval)
     term.vf = Mock(side_effect=term.vf)
     step_method = Dopri5(term=term)
     dt = [0.1, 0.4, -0.02]
@@ -386,7 +386,7 @@ def test_finished_solves_keep_their_termination_status_while_idling():
 
 
 def test_inverting_time_inverts_dynamics():
-    y, term, problem = get_problem("sine", [[0.3, 2.0], [1.5, 6.3]])
+    _, term, problem = get_problem("sine", [[0.3, 2.0], [1.5, 6.3]])
     step_method = Dopri5(term)
     step_size_controller = IntegralController(1e-8, 1e-8, term=term)
     adjoint = AutoDiffAdjoint(step_method, step_size_controller)

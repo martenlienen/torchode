@@ -1,12 +1,11 @@
 from typing import Any, NamedTuple
 
 import torch
-import torch.nn as nn
+from torch import nn
 from torchtyping import TensorType
 
 from ..interpolation import LocalInterpolation
 from ..problems import InitialValueProblem
-from ..status_codes import Status
 from ..terms import ODETerm
 from ..typing import *
 from .base import StepResult

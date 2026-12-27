@@ -1,6 +1,6 @@
 import pytest
 import torch
-import torch.nn as nn
+from torch import nn
 
 from problems import ADAPTIVE_STEP_METHODS
 from torchode import (

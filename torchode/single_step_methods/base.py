@@ -1,6 +1,6 @@
 from typing import Any, Generic, NamedTuple, TypeVar
 
-import torch.nn as nn
+from torch import nn
 
 from ..interpolation import LocalInterpolation
 from ..problems import InitialValueProblem
