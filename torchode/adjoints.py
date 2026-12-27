@@ -488,7 +488,9 @@ class BacksolveFunction(torch.autograd.Function):
 
             def project_vf(t, y, cotangent):
                 dy = term.vf(t, y, vf_stats, args)
-                return (cotangent * dy).sum(dim=-1).to(dtype=t.dtype)
+                # Time is real, so take the real part of the Hermitian inner product.
+                projection = (cotangent.conj() * dy).sum(dim=-1)
+                return projection.real.to(dtype=t.dtype)
 
             # Moving an evaluation point moves the solution along f, and moving
             # t_start acts like perturbing y0 by -f(t_start, y0)
