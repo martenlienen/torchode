@@ -671,6 +671,28 @@ def test_backsolve_gradients_with_respect_to_times(adjoint, times):
 
 
 @pytest.mark.parametrize("adjoint", [BacksolveAdjoint, JointBacksolveAdjoint])
+def test_backsolve_time_gradients_for_complex_states(adjoint):
+    # y' = i y with y(t_start) = 1 has imaginary part sin(t - t_start).
+    A = nn.Parameter(torch.tensor([[1j]], dtype=torch.complex128))
+    solver = adjoint(
+        ODETerm(LinearDynamics(A)), Dopri5(), IntegralController(1e-10, 1e-10)
+    )
+    y0 = torch.ones((1, 1), dtype=torch.complex128)
+    t_start = torch.tensor([0.0], dtype=torch.double, requires_grad=True)
+    t_eval = torch.tensor([[0.25, 0.5]], dtype=torch.double, requires_grad=True)
+    problem = InitialValueProblem(y0, t_start=t_start, t_eval=t_eval)
+
+    solution = solver.solve(problem)
+    grad_start, grad_eval = torch.autograd.grad(
+        solution.ys.imag.sum(), (t_start, t_eval)
+    )
+
+    expected = torch.cos(t_eval - t_start[:, None])
+    torch.testing.assert_close(grad_eval, expected, atol=1e-7, rtol=1e-7)
+    torch.testing.assert_close(grad_start, -expected.sum(dim=1), atol=1e-7, rtol=1e-7)
+
+
+@pytest.mark.parametrize("adjoint", [BacksolveAdjoint, JointBacksolveAdjoint])
 def test_backsolve_rejects_args_that_require_gradients(adjoint):
     A = nn.Parameter(torch.tensor([[0.5]]))
     solver = adjoint(
